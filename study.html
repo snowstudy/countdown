@@ -176,6 +176,7 @@ main.wrap #studyRecordPanel .recordTabs .recordTab[aria-selected="false"]{backgr
 #manualPanel input[type="date"]{max-width:100%;min-width:0;box-sizing:border-box}
 .recordPane{min-width:0}
 @media(max-width:430px){#manualPanel .formrow>label:first-child{flex-basis:100%}#studyRecordPanel .recordTabs .recordTab{font-size:13px}}
+#liveRefresh[hidden]{display:none!important}
 </style></head><body class="studyVerifying"><section id="accessLoadingNotice" role="status" aria-live="polite"><h2>☁️ 読み込み中…</h2><p>勉強記録を開く準備をしているよ。少し待ってね！</p></section><section id="banNotice" role="alert" aria-live="assertive"><h2>🔒 このアカウントは利用停止中です</h2><p>管理者によってStudy Logへのアクセスが制限されています。確認が必要な場合は、オプチャの管理者へ連絡してね。</p><p>過去の記録は削除されていません。</p></section><section id="maintenanceNotice" role="status" aria-live="polite" aria-label="Study Logメンテナンスのお知らせ">
 <div class="maintenanceIcon" aria-hidden="true">☁️</div><h2>Study Logはただいまメンテナンス中です</h2>
 <p id="maintenanceMessage">使いやすくするための調整を行っています。勉強記録は削除されないので安心してね！</p>
@@ -188,7 +189,7 @@ main.wrap #studyRecordPanel .recordTabs .recordTab[aria-selected="false"]{backgr
 <section class="panel"><h2>🌷 わたしの記録</h2><div class="formrow"><input id="nickname" maxlength="24" placeholder="ニックネーム（管理者に表示されます）" type="text"/><button class="btn" id="saveName">名前を保存</button></div><p class="muted" style="margin:7px 0 11px">🩷 ニックネームはオプチャで使っている名前と同じにしてね！</p><div class="groupRegister"><label for="groupSelect">🏷 所属オプチャ</label><select id="groupSelect"><option value="">オプチャを読み込み中…</option></select><p class="muted" id="groupHint">所属オプチャは初回登録時に選んでね。登録後の変更は管理者へお願いしてね！</p></div><div class="hint" id="snowVerify" style="display:none;margin-top:10px"><p>🔐 「snow」は管理者専用だよ。Googleアカウントで本人確認してから登録してね。</p><button class="btn alt" id="googleVerify" type="button">Googleで本人確認する</button></div><div class="status" id="status">読み込み中…</div><p class="muted">ニックネームは重複不可で、登録後は変更できません。通常は匿名認証なので、ブラウザのデータを消したり端末を変えると記録を引き継げない場合があります。</p><div id="adminLink" style="display:none;margin-top:12px"><a class="btn" href="admin.html">🔐 管理者ページを開く</a></div></section>
 <section class="panel"><h2>📚 勉強時間のまとめ</h2><div class="grid"><div class="stat">今日<strong id="todayTotal">0分</strong></div><div class="stat">今週<strong id="weekTotal">0分</strong></div><div class="stat">今月<strong id="monthTotal">0分</strong></div></div></section>
 
-<section aria-label="みんなの勉強状況" class="panel" id="livePanel"><div class="liveHeader"><h2 style="margin:0">📖 いま勉強中のみんな</h2><span class="liveMark">● LIVE（手動更新）</span></div><p class="liveIntro">読み取りを節約するため、LIVEは手動更新だよ！タイマーを使っている人の名前・所属・計測時間を表示するよ（状況の反映には数分かかる場合があるよ）。</p><button class="btn alt" id="liveRefresh" type="button">🔄 LIVEを更新</button><p aria-live="polite" class="liveCount" id="liveCount">確認中…</p><div class="liveMembers" id="liveMembers"><div class="liveNone">勉強中の人を確認しているよ…</div></div></section><section class="panel recording-panel" id="studyRecordPanel" aria-labelledby="studyRecordTitle">
+<section aria-label="みんなの勉強状況" class="panel" id="livePanel"><div class="liveHeader"><h2 style="margin:0">📖 いま勉強中のみんな</h2><span class="liveMark">● LIVE（自動更新）</span></div><p class="liveIntro">開始・一時停止は自動で反映するよ！画面を閉じた人などの状態は、定期的に確認します。反映までの時間は通信状況によって変わります。</p><button class="btn alt" id="liveRefresh" type="button" hidden>LIVEに再接続</button><p aria-live="polite" class="liveCount" id="liveCount">確認中…</p><div class="liveMembers" id="liveMembers"><div class="liveNone">勉強中の人を確認しているよ…</div></div></section><section class="panel recording-panel" id="studyRecordPanel" aria-labelledby="studyRecordTitle">
 <h2 id="studyRecordTitle">📚 勉強時間を記録</h2>
 <div class="recordTabs" role="tablist" aria-label="勉強時間の記録方法">
 <button class="btn recordTab" id="recordTimerTab" type="button" role="tab" aria-selected="true" aria-controls="timerPanel" tabindex="0">タイマー<span class="recordTimerStatus" id="recordTimerStatus" hidden>計測中</span></button>
@@ -230,7 +231,7 @@ main.wrap #studyRecordPanel .recordTabs .recordTab[aria-selected="false"]{backgr
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js';
-import { getFirestore, doc, getDoc, getDocs, onSnapshot, runTransaction, setDoc, deleteDoc, collection, query, where, orderBy, limit, Timestamp, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js';
+import { getFirestore, doc, getDoc, getDocs, onSnapshot, runTransaction, writeBatch, setDoc, deleteDoc, collection, query, where, orderBy, limit, Timestamp, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js';
 const firebaseConfig={apiKey:'AIzaSyDAfU0ISnB1aAAsrNeB1vKCflqIQ-MiiGk',authDomain:'snowstudy-3fd16.firebaseapp.com',projectId:'snowstudy-3fd16',storageBucket:'snowstudy-3fd16.firebasestorage.app',messagingSenderId:'253202554905',appId:'1:253202554905:web:dd812c84a34e8b369dca88',measurementId:'G-2995QPBZKF'};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id),today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
@@ -453,82 +454,181 @@ $('addTodo').onclick=()=>{const v=$('newTodo').value.trim();if(!v)return;getDay(
 
 // Share only timer presence (not goals, reflections or private study records).
 const LIVE_TTL_MS=480000, LIVE_PING_MS=180000;
+// Change this one value to 6 for six-minute checks; starts/stops stay immediate.
+const LIVE_POLL_MINUTES=10, LIVE_POLL_MS=LIVE_POLL_MINUTES*60000;
 const LIVE_REFRESH_COOLDOWN_MS=60000,LIVE_MAX_RESULTS=50;
-let liveEntries=[], liveUnsubscribe=null, liveUid=null, liveWriteChain=Promise.resolve();
-let liveLoaded=false,liveLoading=false,lastLiveRead=0,lastLivePing=0;
-const liveCollection=collection(db,'liveStudy');
+let liveEntries=[],liveUnsubscribe=null,livePollHandle=null,liveUid=null,liveWriteChain=Promise.resolve();
+let liveLoaded=false,liveLoading=false,liveChecking=false,liveSignalsReady=false,lastLiveRead=0,lastLivePing=0,liveEpoch=0,liveError='';
+let liveBaseline=new Map(),liveChanges=new Map(),liveSignatures=new Map(),liveRevision=0;
+let liveSessionKey='',lastLiveSessionAt=0;
+const liveCollection=collection(db,'liveStudy'),liveSessionCollection=collection(db,'liveSessions');
 function formatLiveTime(ms){
  const secs=Math.floor(Math.max(0,ms)/1000);
  return [Math.floor(secs/3600),Math.floor(secs%3600/60),secs%60].map(n=>String(n).padStart(2,'0')).join(':');
 }
+function mergeLiveEntries(){
+ const merged=new Map(liveBaseline);
+ for(const [id,change] of liveChanges){
+  if(change.data.active)merged.set(id,{id,data:{...change.data,lastSeen:change.data.changedAt}});
+  else merged.delete(id);
+ }
+ liveEntries=[...merged.values()].sort((a,b)=>b.data.lastSeen.toMillis()-a.data.lastSeen.toMillis()).slice(0,LIVE_MAX_RESULTS);
+}
 function renderLive(){
- if(!liveLoaded){$('liveCount').textContent=liveLoading?'勉強中のみんなを取得中…':'読み取り節約モード：ボタンを押したときだけ更新するよ！';const host=$('liveMembers');host.replaceChildren();const note=document.createElement('div');note.className='liveNone';note.textContent='「LIVEを更新」を押すと、最近の勉強状況を確認できるよ。';host.append(note);return;}
- const now=Date.now(), valid=(hiddenBanReady?liveEntries:[]).filter(x=>!hiddenBanIds.has(x.id) && x.data && typeof x.data.lastSeen?.toMillis==='function' && now-x.data.lastSeen.toMillis()<LIVE_TTL_MS && now-x.data.lastSeen.toMillis()>-30000 && typeof x.data.nickname==='string');
+ if(!liveLoaded||!hiddenBanReady){
+  $('liveCount').textContent=liveError||(liveLoading?'勉強中のみんなを取得中…':'LIVEの準備中…');
+  const host=$('liveMembers');host.replaceChildren();const note=document.createElement('div');note.className='liveNone';
+  note.textContent=liveError?'接続を確認してから「LIVEに再接続」を押してね。':'準備ができると、勉強中のみんなが自動で表示されるよ。';host.append(note);
+  $('liveRefresh').hidden=!liveError;return;
+ }
+ // Freshness is checked on each server query. Expiring these cached rows every
+ // second would hide active people between six/ten-minute checks.
+ const now=Date.now(),valid=liveEntries.filter(x=>!hiddenBanIds.has(x.id)&&typeof x.data?.nickname==='string');
  valid.sort((a,b)=>a.data.nickname.localeCompare(b.data.nickname,'ja'));
- $('liveCount').textContent=`最終取得時点の勉強中：${valid.length}人${liveEntries.length>=LIVE_MAX_RESULTS?'（最大50人表示）':''}｜自動更新なし`; 
+ $('liveCount').textContent=`現在 ${valid.length}人が勉強中！${liveEntries.length>=LIVE_MAX_RESULTS?'（最大50人表示）':''}｜${liveError?'状態確認が遅れています':`${LIVE_POLL_MINUTES}分ごとに状態確認`}`;
+ $('liveRefresh').hidden=!liveError;
  const host=$('liveMembers');host.replaceChildren();
  if(!valid.length){const empty=document.createElement('div');empty.className='liveNone';empty.textContent='いま勉強中の人はいないみたい。最初の一歩を踏み出そう！';host.append(empty);return}
  for(const item of valid){
   void fetchVisibleProfile(item.id);
-  const d={...item.data,...publicIdentity(item.id,item.data)}, row=document.createElement('div');row.className='liveMember';
+  const d={...item.data,...publicIdentity(item.id,item.data)},row=document.createElement('div');row.className='liveMember';
   const dot=document.createElement('span');dot.className='liveDot';dot.setAttribute('aria-hidden','true');
   const who=document.createElement('div');who.className='liveWho';
   const name=document.createElement('div');name.className='liveNickname';const ge=document.createElement('span');ge.className='groupEmoji';ge.textContent=groupEmoji(d.groupId);ge.title=groupName(d.groupId);const nameText=document.createElement('span');nameText.textContent=d.nickname;name.append(ge,nameText);
   const detail=document.createElement('div');detail.className='liveSub';detail.textContent=item.id===auth.currentUser?.uid?'あなたも勉強中！':'勉強中';
   who.append(name,detail);
   const clock=document.createElement('span');clock.className='liveClock';
-  const elapsedMs=Number(d.elapsedMs)||0,startedAtMs=Number(d.startedAtMs)||now;
-  clock.textContent=formatLiveTime(elapsedMs+Math.max(0,now-startedAtMs));
+  clock.textContent=formatLiveTime((Number(d.elapsedMs)||0)+Math.max(0,now-(Number(d.startedAtMs)||now)));
   row.append(dot,who,clock);host.append(row);
  }
 }
-function queueLiveWrite(write){
- liveWriteChain=liveWriteChain.catch(()=>{}).then(write).catch(e=>{console.error('勉強中の共有に失敗',e)});
+function queueLiveWrite(write,onError=()=>{}){
+ liveWriteChain=liveWriteChain.catch(()=>{}).then(write).catch(e=>{onError();console.error('勉強中の共有に失敗',e)});
  return liveWriteChain;
 }
+function canPublishLive(){
+ return !maintenanceActive&&!document.hidden&&!!user?.uid&&user.uid===auth.currentUser?.uid&&remote.nicknameLocked&&!!remote.nickname&&!!timer.startedAt;
+}
+function liveTimerData(){
+ return {nickname:remote.nickname,groupId:remote.groupId||'',startedAtMs:timer.startedAt,elapsedMs:Math.max(0,timer.elapsed)};
+}
 function publishLive(){
- if(maintenanceActive || document.hidden || !user?.uid || !remote.nicknameLocked || !remote.nickname || !timer.startedAt)return Promise.resolve();
+ if(!canPublishLive())return Promise.resolve();
  const now=Date.now();if(now-lastLivePing<LIVE_PING_MS-10000)return Promise.resolve();lastLivePing=now;
- const uid=user.uid, name=remote.nickname, start=timer.startedAt, base=timer.elapsed;
- // serverTimestamp gives a trusted freshness marker; other viewers draw locally every second.
- return queueLiveWrite(()=>setDoc(doc(db,'liveStudy',uid),{nickname:name,groupId:remote.groupId||'',startedAtMs:start,elapsedMs:Math.max(0,base),lastSeen:serverTimestamp()}));
+ const uid=user.uid,data=liveTimerData();
+ // Heartbeats are polled, never subscribed to by other viewers.
+ return queueLiveWrite(()=>setDoc(doc(db,'liveStudy',uid),{...data,lastSeen:serverTimestamp()}),()=>{lastLivePing=0});
+}
+function publishLiveSession(renew=false){
+ if(!canPublishLive())return Promise.resolve();
+ const uid=user.uid,data=liveTimerData(),key=JSON.stringify([uid,data]);
+ if(key===liveSessionKey&&!renew)return publishLive();
+ liveSessionKey=key;lastLiveSessionAt=Date.now();lastLivePing=Date.now();
+ return queueLiveWrite(async()=>{
+  const batch=writeBatch(db);
+  batch.set(doc(db,'liveStudy',uid),{...data,lastSeen:serverTimestamp()});
+  batch.set(doc(db,'liveSessions',uid),{...data,active:true,changedAt:serverTimestamp()});
+  await batch.commit();
+ },()=>{if(liveSessionKey===key){liveSessionKey='';lastLiveSessionAt=0;lastLivePing=0}});
 }
 function stopLive(){
  if(maintenanceActive)return Promise.resolve();
- lastLivePing=0;
+ lastLivePing=0;liveSessionKey='';lastLiveSessionAt=0;
  if(!user?.uid)return Promise.resolve();
  const uid=user.uid;
- return queueLiveWrite(()=>deleteDoc(doc(db,'liveStudy',uid)));
+ return queueLiveWrite(async()=>{
+  const batch=writeBatch(db);batch.delete(doc(db,'liveStudy',uid));
+  // A recent inactive marker also reaches viewers whose recent-event query
+  // excluded this user's older start. Deleting the signal would miss that stop.
+  batch.set(doc(db,'liveSessions',uid),{active:false,changedAt:serverTimestamp()});
+  await batch.commit();
+ });
 }
-function attachLiveListener(){
- if(liveUnsubscribe){liveUnsubscribe();liveUnsubscribe=null}
- liveLoaded=false;liveLoading=false;liveEntries=[];lastLiveRead=0;renderLive();
+function canReceiveLive(){
+ return !maintenanceActive&&!document.hidden&&sessionStarted&&!!user?.uid&&user.uid===auth.currentUser?.uid;
 }
-async function refreshLive(){
- if(maintenanceActive || !auth.currentUser || !hiddenBanReady || liveLoading)return;
- if(Date.now()-lastLiveRead<LIVE_REFRESH_COOLDOWN_MS){renderLive();return}
- lastLiveRead=Date.now();liveLoading=true;$('liveRefresh').disabled=true;renderLive();
- try{
-  // Only query recently active sessions; old abandoned LIVE documents cost no reads.
-  const snap=await getDocs(query(liveCollection,
-   where('lastSeen','>=',Timestamp.fromMillis(Date.now()-LIVE_TTL_MS)),
-   orderBy('lastSeen','desc'),limit(LIVE_MAX_RESULTS)));
-  refreshPublicIdentityCache();liveEntries=snap.docs.map(d=>({id:d.id,data:d.data()}));liveLoaded=true;
- }catch(e){
-  console.error('LIVEの取得',e);
-  $('liveCount').textContent='LIVEを取得できなかったよ。無料枠の回復後に試してね。';
-  return;
- }finally{
-  liveLoading=false;$('liveRefresh').disabled=false;
-  if(liveLoaded)renderLive();
+function stopLiveListener(clear=false){
+ ++liveEpoch;
+ if(liveUnsubscribe){liveUnsubscribe();liveUnsubscribe=null;}
+ if(livePollHandle!==null){clearInterval(livePollHandle);livePollHandle=null;}
+ liveLoading=false;liveChecking=false;liveSignalsReady=false;
+ if(clear){
+  liveEntries=[];liveBaseline.clear();liveChanges.clear();liveSignatures.clear();liveRevision=0;
+  liveLoaded=false;liveError='';$('liveRefresh').hidden=true;
  }
 }
+async function checkLiveState(epoch=liveEpoch,force=false){
+ if(epoch!==liveEpoch||!canReceiveLive()||!liveUnsubscribe||!liveSignalsReady||liveChecking)return;
+ if(!force&&Date.now()-lastLiveRead<LIVE_POLL_MS)return;
+ const uid=user.uid,revision=liveRevision,cutoff=Date.now()-LIVE_TTL_MS;
+ liveChecking=true;lastLiveRead=Date.now();
+ try{
+  const snap=await getDocs(query(liveCollection,where('lastSeen','>=',Timestamp.fromMillis(cutoff)),orderBy('lastSeen','desc'),limit(LIVE_MAX_RESULTS)));
+  if(epoch!==liveEpoch||!canReceiveLive()||user.uid!==uid)return;
+  if(snap.metadata.fromCache)throw Error('サーバーに接続できませんでした');
+  refreshPublicIdentityCache();
+  liveBaseline=new Map(snap.docs.map(d=>({id:d.id,data:d.data()})).filter(x=>typeof x.data.lastSeen?.toMillis==='function'&&x.data.lastSeen.toMillis()>=cutoff&&x.data.lastSeen.toMillis()<=Date.now()+30000).map(x=>[x.id,x]));
+  // Preserve any start/stop that arrived while this query was in flight.
+  for(const [id,change] of liveChanges)if(change.revision<=revision)liveChanges.delete(id);
+  mergeLiveEntries();liveLoaded=true;liveLoading=false;liveError='';renderLive();
+ }catch(e){
+  if(epoch!==liveEpoch||!canReceiveLive()||user.uid!==uid)return;
+  console.error('LIVEの状態確認',e);liveLoading=false;liveError='LIVEの状態を確認できませんでした。';
+  $('liveRefresh').disabled=false;renderLive();
+ }finally{if(epoch===liveEpoch)liveChecking=false;}
+}
+function attachLiveListener(){
+ if(!canReceiveLive()||liveUnsubscribe)return;
+ const epoch=++liveEpoch,uid=user.uid,cutoff=Date.now()-LIVE_TTL_MS;
+ liveLoaded=false;liveLoading=true;liveChecking=false;liveSignalsReady=false;liveEntries=[];liveError='';lastLiveRead=0;
+ liveBaseline.clear();liveChanges.clear();liveSignatures.clear();liveRevision=0;
+ $('liveRefresh').hidden=true;$('liveRefresh').disabled=true;renderLive();
+ let ready=false;
+ liveUnsubscribe=onSnapshot(query(liveSessionCollection,
+  where('changedAt','>=',Timestamp.fromMillis(cutoff)),orderBy('changedAt','desc'),limit(LIVE_MAX_RESULTS)),
+  {includeMetadataChanges:true},snap=>{
+   if(epoch!==liveEpoch||!canReceiveLive()||user.uid!==uid||snap.metadata.fromCache)return;
+   for(const entry of snap.docs){
+    if(entry.metadata.hasPendingWrites)continue;
+    const data=entry.data(),stamp=data.changedAt?.toMillis?.();
+    if(!Number.isFinite(stamp))continue;
+    const signature=JSON.stringify([stamp,data.active,data.nickname,data.groupId,data.startedAtMs,data.elapsedMs]);
+    if(liveSignatures.get(entry.id)===signature)continue;
+    liveSignatures.set(entry.id,signature);
+    liveChanges.set(entry.id,{data,revision:++liveRevision});
+   }
+   // Query-limit evictions are not stops. Explicit inactive markers remove rows.
+   mergeLiveEntries();renderLive();
+   if(!ready){
+    ready=true;liveSignalsReady=true;void checkLiveState(epoch,true);
+    livePollHandle=setInterval(()=>void checkLiveState(epoch),LIVE_POLL_MS);
+   }
+  },e=>{
+   if(epoch!==liveEpoch||!canReceiveLive()||user.uid!==uid)return;
+   console.error('LIVEの開始・停止の受信',e);stopLiveListener(true);
+   liveError='LIVEに接続できませんでした。';$('liveRefresh').disabled=false;renderLive();
+  });
+}
+function refreshLive(){
+ if(!canReceiveLive()||liveChecking)return;
+ if(Date.now()-lastLiveRead<LIVE_REFRESH_COOLDOWN_MS){$('liveCount').textContent='少し待ってから、もう一度再接続してね。';return;}
+ if(liveUnsubscribe)void checkLiveState(liveEpoch,true);else attachLiveListener();
+}
+function resumeLive(){
+ if(!canReceiveLive())return;
+ attachLiveListener();
+ if(liveUnsubscribe&&Date.now()-lastLiveRead>=LIVE_POLL_MS)void checkLiveState();
+ if(timer.startedAt)void publishLiveSession(Date.now()-lastLiveSessionAt>=LIVE_TTL_MS);
+}
 $('liveRefresh').onclick=refreshLive;
-// Presence is published every three minutes. LIVE is fetched only on request.
-setInterval(()=>{if(timer.startedAt && user?.uid && remote.nicknameLocked)void publishLive()},LIVE_PING_MS);
-setInterval(renderLive,1000);
-window.addEventListener('focus',()=>{if(timer.startedAt)void publishLive()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden && timer.startedAt)void publishLive()});
+setInterval(()=>{if(timer.startedAt&&user?.uid&&remote.nicknameLocked)void publishLive()},LIVE_PING_MS);
+// Display clocks advance locally; these ticks never read Firestore.
+setInterval(()=>{if(!document.hidden)renderLive()},1000);
+window.addEventListener('focus',resumeLive);
+window.addEventListener('online',resumeLive);
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)stopLiveListener(true);else resumeLive();
+});
 const recordModes=[{name:'timer',tab:'recordTimerTab',pane:'timerPanel'},{name:'manual',tab:'recordManualTab',pane:'manualPanel'}];
 let recordMode='timer';
 function updateRecordModeStatus(){
@@ -552,7 +652,7 @@ for(const [index,mode] of recordModes.entries()){
 let timer=safeParse(localStorage.getItem(timerKey),{elapsed:0,startedAt:null});if(!Number.isFinite(timer.elapsed)||timer.elapsed<0)timer={elapsed:0,startedAt:null};const elapsed=()=>Math.max(0,timer.elapsed+(timer.startedAt?Date.now()-timer.startedAt:0));const saveTimer=()=>localStorage.setItem(timerKey,JSON.stringify(timer));const drawTimer=()=>{const secs=Math.floor(elapsed()/1000);$('timer').textContent=[Math.floor(secs/3600),Math.floor(secs%3600/60),secs%60].map(n=>String(n).padStart(2,'0')).join(':');$('timerStart').disabled=!!timer.startedAt;$('timerPause').disabled=!timer.startedAt;updateRecordModeStatus()};setInterval(drawTimer,1000);
 // The sky follows real local time whether the timer is running or paused.
 drawTimer();
-$('timerStart').onclick=()=>{if(timer.startedAt)return;timer.startedAt=Date.now();saveTimer();drawTimer();void publishLive()};$('timerPause').onclick=()=>{if(!timer.startedAt)return;timer.elapsed=elapsed();timer.startedAt=null;saveTimer();drawTimer();void stopLive()};
+$('timerStart').onclick=()=>{if(timer.startedAt)return;timer.startedAt=Date.now();saveTimer();drawTimer();void publishLiveSession()};$('timerPause').onclick=()=>{if(!timer.startedAt)return;timer.elapsed=elapsed();timer.startedAt=null;saveTimer();drawTimer();void stopLive()};
 $('timerReset').onclick=()=>{if(!confirm('タイマーをリセットする？まだ記録していない時間は消えるよ。'))return;timer={elapsed:0,startedAt:null};saveTimer();drawTimer();$('timerAddFeedback').textContent='';void stopLive()};
 function addElapsedToTimer(){
  const feedback=$('timerAddFeedback');feedback.textContent='';feedback.className='timer-feedback';
@@ -569,6 +669,7 @@ function addElapsedToTimer(){
   // Keep startedAt intact so an active timer continues without counting time twice.
   timer={...timer,elapsed:timer.elapsed+addedMs};saveTimer();drawTimer();
   $('timerAddHours').value='0';$('timerAddMinutes').value='0';
+  if(timer.startedAt)void publishLiveSession();
   $('timerFeedback').textContent='';
   feedback.textContent=`${h?String(h)+'時間':''}${m?String(m)+'分':''}をタイマーに追加したよ！記録への保存は「記録して終了」を押してね。`;
  }catch(e){timer=previous;drawTimer();console.error(e);feedback.textContent='追加した時間を端末に保存できなかったよ。設定を確認して、もう一度試してね。';feedback.className='timer-feedback error'}
@@ -585,7 +686,7 @@ function stopSessionForMaintenance(message){
  ++banEpoch;
  if(banUnsubscribe){banUnsubscribe();banUnsubscribe=null}
  if(unsubscribe){unsubscribe();unsubscribe=null}
- if(liveUnsubscribe){liveUnsubscribe();liveUnsubscribe=null}
+ stopLiveListener(true);
  if(groupUnsub){groupUnsub();groupUnsub=null}
  if(publicProfilesUnsub){publicProfilesUnsub();publicProfilesUnsub=null}
  if(rankUnsub){rankUnsub();rankUnsub=null}
@@ -618,7 +719,7 @@ function stopSessionForBan(){
  const title=document.querySelector('#banNotice h2');if(title)title.textContent='🔒 このアカウントは利用停止中です';
  const desc=document.querySelector('#banNotice p');if(desc)desc.textContent='管理者によってStudy Logへのアクセスが制限されています。確認が必要な場合は、オプチャの管理者へ連絡してね。';
  if(unsubscribe){unsubscribe();unsubscribe=null}
- if(liveUnsubscribe){liveUnsubscribe();liveUnsubscribe=null}
+ stopLiveListener(true);
  if(groupUnsub){groupUnsub();groupUnsub=null}
  if(publicProfilesUnsub){publicProfilesUnsub();publicProfilesUnsub=null}
  if(rankUnsub){rankUnsub();rankUnsub=null}
@@ -645,7 +746,7 @@ function startStudySession(u){
    renderLocal();
   $('adminLink').style.display='none';
   renderStats();
-  if(remote.nicknameLocked){setStatus('準備ができたよ！ ☁');if(timer.startedAt)void publishLive()}else{setStatus('最初にニックネームを登録してね！')}
+  if(remote.nicknameLocked){setStatus('準備ができたよ！ ☁');if(timer.startedAt)void publishLiveSession()}else{setStatus('最初にニックネームを登録してね！')}
   if(remote.nicknameLocked){
     try{const a=await getDoc(doc(db,'admins',u.uid));if(auth.currentUser?.uid===u.uid&&(u.uid==='1F68OS96afV7SiQdz3NzrKyRWJ03'||(a.exists()&&a.data()?.enabled===true)))$('adminLink').style.display='block'}catch(e){console.error(e)}
   }
@@ -654,6 +755,7 @@ function startStudySession(u){
 async function beginAuthSession(u){
  if(!maintenanceReady||maintenanceActive)return;
  const epoch=++banEpoch;
+ stopLiveListener(true);liveUid=null;user=null;userRef=null;
  if(banUnsubscribe){banUnsubscribe();banUnsubscribe=null}
  if(unsubscribe){unsubscribe();unsubscribe=null}
  sessionStarted=false;
