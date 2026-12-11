@@ -1,5 +1,5 @@
-const CACHE='snowstudy-countdown-pwa-96f0e671e693';
-const FILES=["index.html", "words.html", "schedule.html", "study.html", "feedback.html", "admin.html", "account.html", "account.js", "app-core.js", "app-shell.js", "app-shell.css", "offline.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png"];
+const CACHE='snowstudy-countdown-pwa-abd8d3014a1a';
+const FILES=["index.html", "words.html", "schedule.html", "study.html", "feedback.html", "admin.html", "account.html", "account.js", "app-core.js", "app-shell.js", "app-shell.css", "offline.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png", "ui-mode.js", "app-ui.css"];
 const root=new URL('./',self.location.href),paths=new Set(FILES.map(f=>new URL(f,root).pathname));
 const onlineOnly=new Set(['study.html','account.html','admin.html','feedback.html']);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(async cache=>{

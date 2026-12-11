@@ -254,7 +254,9 @@ html,body{max-width:100%;overflow-x:clip}
 <meta name="apple-mobile-web-app-title" content="勉強会">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
+<script src="./ui-mode.js"></script>
 <link rel="stylesheet" href="./app-shell.css">
+<link rel="stylesheet" href="./app-ui.css">
 </head><body><main class="wrap"><header class="header">
 <nav aria-label="管理画面ナビゲーション" class="adminTopNav"><a class="adminBackBtn" href="study.html">← Study Logへ戻る</a><a class="adminBackBtn secondary" href="index.html">☁ カウントダウンへ</a></nav><p>高校受験生勉強会！！！</p><h1>🔐 Study Log 管理</h1><p>みんなの頑張りを確認しよう！</p></header><section class="panel loginPanel" id="loginPanel"><h2>🔐 アクセス状況</h2><p class="muted">adminsに登録されたUIDなら、Google認証・匿名認証のどちらでも閲覧できます。副管理者はいつものブラウザで開いてね。</p><button class="btn" id="login">Googleで管理者ログイン</button><button class="btn alt" id="signout" style="display:none">ログアウト</button><div class="status" id="status">ログイン状態を確認中…</div><div class="muted" id="accessInfo"></div><p class="muted" id="helpText">匿名認証で権限を付けてもらう場合は、いつも使っているLINE内ブラウザからStudy Logの管理者ページを開いてね。</p></section><div id="panel"><section class="panel" id="feedbackAdminPanel"><h2>📮 届いた意見</h2><p class="muted">ボタンを押したときだけ、最新20件を読み込むよ。投稿内容は管理者だけに表示されます。</p><button class="btn alt" id="loadFeedback" type="button">最新20件を読む</button><p id="feedbackAdminStatus" role="status" aria-live="polite"></p><div id="feedbackAdminList"></div></section><section class="panel" id="maintenanceAdminPanel" hidden>
   <div class="sectionHeading"><div><p class="eyebrow">SITE SETTINGS</p><h2>🛠️ Study Logの公開設定</h2></div><span class="smallNote" id="maintenanceAdminState">確認中…</span></div>

@@ -1,0 +1,9 @@
+/* App appearance is selected manually and can be redesigned independently. */
+html[data-ui="app"] .wrap{max-width:720px}
+html[data-ui="app"] .hero{padding:16px 8px 12px}
+html[data-ui="app"] .hero h1{font-size:clamp(28px,8vw,38px)}
+html[data-ui="app"] .hero .community-title{font-size:18px}
+html[data-ui="app"] .card,html[data-ui="app"] .app-account .account-card{background:rgba(255,255,255,.96);border:1px solid #edccdc;border-radius:20px;box-shadow:0 6px 20px #a65c7d12;backdrop-filter:none}
+html[data-ui="app"] .quick-links{width:100%;gap:10px}
+html[data-ui="app"] .quick-link{min-height:56px;font-size:16px;padding:12px 10px}
+html[data-ui="app"] .note{font-size:14px;line-height:1.8}

@@ -3,19 +3,33 @@ document.body.classList.add('pwa-shell');
 const inLINE=/Line\//i.test(navigator.userAgent);
 const displayMode=matchMedia('(display-mode: standalone)');
 let installed=displayMode.matches||navigator.standalone===true;
-const svg=path=>`<svg viewBox="0 0 24 24" aria-hidden="true">${path}</svg>`;
-const items=[['index.html','ホーム',svg('<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>')],['words.html','英単語',svg('<path d="M12 5v16M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2Z"/>')],['study.html','勉強記録',svg('<circle cx="12" cy="14" r="8"/><path d="M12 10v5l3 2M9 2h6M12 2v4m6 1 2-2"/>')],['schedule.html','入試日程',svg('<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/>')]];
-const nav=document.createElement('nav');nav.className='app-bottom-nav';nav.hidden=true;nav.setAttribute('aria-label','アプリのメニュー');
-for(const [file,label,icon] of items){const link=document.createElement('a');link.href=new URL(file,root).href;link.innerHTML=icon;const text=document.createElement('span');text.textContent=label;link.append(text);if(page===file)link.setAttribute('aria-current','page');nav.append(link)}
-document.body.append(nav);
 const install=document.createElement('button');install.type='button';install.className='quick-link';install.textContent='ホーム画面に追加';install.hidden=installed;
 const account=document.createElement('a');account.className='quick-link';account.href=new URL('account.html',root).href;account.textContent='引き継ぎ・設定';
 // Use the home page's existing button grid so appearance and interactions match.
 if(page==='index.html')document.querySelector('.quick-links')?.append(install,account);
+if(window.snowstudyUI){
+ const ui=window.snowstudyUI,toolbar=document.createElement('div');toolbar.className='ui-toolbar';
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='ui-switch';toggle.textContent='UI切り替え';toggle.setAttribute('aria-haspopup','dialog');toggle.setAttribute('aria-controls','ui-mode-dialog');toolbar.append(toggle);document.body.prepend(toolbar);
+ const picker=document.createElement('dialog');picker.id='ui-mode-dialog';picker.className='app-dialog ui-mode-dialog';picker.setAttribute('aria-labelledby','ui-mode-title');
+ const heading=document.createElement('h2');heading.id='ui-mode-title';heading.textContent='UI切り替え';
+ const note=document.createElement('p');note.textContent='好きな見た目を選んでね。選んだUIは次に開いたときも使えます。';
+ const choices=document.createElement('div');choices.className='ui-mode-choices';choices.setAttribute('role','group');choices.setAttribute('aria-label','表示するUI');
+ const status=document.createElement('p');status.className='ui-mode-status';status.setAttribute('role','status');
+ const buttons=[];
+ for(const [mode,label] of [['browser','ブラウザ用'],['app','アプリ用']]){
+  const button=document.createElement('button');button.type='button';button.textContent=label;
+  button.onclick=()=>{if(ui.setMode(mode))picker.close();else status.textContent='表示を切り替えましたが、選択を保存できませんでした。この画面を開き直すと元に戻る場合があります。'};
+  choices.append(button);buttons.push([mode,label,button]);
+ }
+ function syncUI(){for(const [mode,label,button] of buttons){const active=ui.getMode()===mode;button.setAttribute('aria-pressed',String(active));if(active)toggle.setAttribute('aria-label','UI切り替え。現在は'+label)}}
+ const close=document.createElement('button');close.type='button';close.textContent='閉じる';close.onclick=()=>picker.close();
+ picker.append(heading,note,choices,status,close);document.body.append(picker);syncUI();window.addEventListener('snowstudy:ui-change',syncUI);
+ toggle.onclick=()=>{status.textContent='';syncUI();if(!picker.open)picker.showModal()};
+}
 function syncDisplayMode(){
  installed=displayMode.matches||navigator.standalone===true;
  document.documentElement.classList.toggle('pwa-standalone',installed);
- nav.hidden=!installed;install.hidden=installed;
+ install.hidden=installed;
 }
 syncDisplayMode();
 if(displayMode.addEventListener)displayMode.addEventListener('change',syncDisplayMode);

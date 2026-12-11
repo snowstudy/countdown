@@ -8,7 +8,9 @@
 <meta name="apple-mobile-web-app-title" content="勉強会">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
+<script src="./ui-mode.js"></script>
 <link rel="stylesheet" href="./app-shell.css">
+<link rel="stylesheet" href="./app-ui.css">
 </head><body><div class="wrap"><h1>📮 意見箱</h1><main><p>「こんな機能がほしい」「ここが使いづらい」など、気軽に教えてね！</p><p class="small">内容は管理者だけが確認します。名前は任意です。個人情報は書かないでね。個別の返信は行っていません。</p><form id="feedbackForm"><label for="feedbackName">ニックネーム（任意）</label><input id="feedbackName" maxlength="24" autocomplete="off"><label for="feedbackCategory">種類</label><select id="feedbackCategory"><option value="request">機能のリクエスト</option><option value="bug">不具合の報告</option><option value="other">その他・感想</option></select><label for="feedbackBody">ご意見（必須・2,000文字まで）</label><textarea id="feedbackBody" required maxlength="2000" placeholder="ここに入力してね"></textarea><button id="feedbackSend" type="submit">意見を送る</button><p id="feedbackStatus" role="status" aria-live="polite"></p></form></main><a class="back" href="index.html">☁ カウントダウンに戻る</a></div><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js';
 import {getAuth,signInAnonymously,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js';
