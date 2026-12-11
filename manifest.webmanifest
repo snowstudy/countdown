@@ -1,0 +1,42 @@
+{
+  "id": "./",
+  "name": "高校受験生勉強会",
+  "short_name": "勉強会",
+  "description": "カウントダウン・英単語・勉強記録をいつもの画面で。",
+  "lang": "ja",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7fb",
+  "theme_color": "#fff7fb",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "勉強を記録する",
+      "url": "./study.html"
+    },
+    {
+      "name": "今日の英単語",
+      "url": "./words.html"
+    }
+  ]
+}

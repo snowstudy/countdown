@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
 <title>Study Log｜高校受験生勉強会！！！</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Yomogi&display=swap');
@@ -177,7 +177,15 @@ main.wrap #studyRecordPanel .recordTabs .recordTab[aria-selected="false"]{backgr
 .recordPane{min-width:0}
 @media(max-width:430px){#manualPanel .formrow>label:first-child{flex-basis:100%}#studyRecordPanel .recordTabs .recordTab{font-size:13px}}
 #liveRefresh[hidden]{display:none!important}
-</style></head><body class="studyVerifying"><section id="accessLoadingNotice" role="status" aria-live="polite"><h2>☁️ 読み込み中…</h2><p>勉強記録を開く準備をしているよ。少し待ってね！</p></section><section id="banNotice" role="alert" aria-live="assertive"><h2>🔒 このアカウントは利用停止中です</h2><p>管理者によってStudy Logへのアクセスが制限されています。確認が必要な場合は、オプチャの管理者へ連絡してね。</p><p>過去の記録は削除されていません。</p></section><section id="maintenanceNotice" role="status" aria-live="polite" aria-label="Study Logメンテナンスのお知らせ">
+</style><link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#fff7fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="勉強会">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./app-shell.css">
+</head><body class="studyVerifying"><section id="accessLoadingNotice" role="status" aria-live="polite"><h2>☁️ 読み込み中…</h2><p>勉強記録を開く準備をしているよ。少し待ってね！</p></section><section id="banNotice" role="alert" aria-live="assertive"><h2>🔒 このアカウントは利用停止中です</h2><p>管理者によってStudy Logへのアクセスが制限されています。確認が必要な場合は、オプチャの管理者へ連絡してね。</p><p>過去の記録は削除されていません。</p></section><section id="maintenanceNotice" role="status" aria-live="polite" aria-label="Study Logメンテナンスのお知らせ">
 <div class="maintenanceIcon" aria-hidden="true">☁️</div><h2>Study Logはただいまメンテナンス中です</h2>
 <p id="maintenanceMessage">使いやすくするための調整を行っています。勉強記録は削除されないので安心してね！</p>
 <p class="maintenanceSmall">再開後にページを開くと、いつもどおり利用できるよ。</p>
@@ -189,7 +197,7 @@ main.wrap #studyRecordPanel .recordTabs .recordTab[aria-selected="false"]{backgr
 <section class="panel"><h2>🌷 わたしの記録</h2><div class="formrow"><input id="nickname" maxlength="24" placeholder="ニックネーム（管理者に表示されます）" type="text"/><button class="btn" id="saveName">名前を保存</button></div><p class="muted" style="margin:7px 0 11px">🩷 ニックネームはオプチャで使っている名前と同じにしてね！</p><div class="groupRegister"><label for="groupSelect">🏷 所属オプチャ</label><select id="groupSelect"><option value="">オプチャを読み込み中…</option></select><p class="muted" id="groupHint">所属オプチャは初回登録時に選んでね。登録後の変更は管理者へお願いしてね！</p></div><div class="hint" id="snowVerify" style="display:none;margin-top:10px"><p>🔐 「snow」は管理者専用だよ。Googleアカウントで本人確認してから登録してね。</p><button class="btn alt" id="googleVerify" type="button">Googleで本人確認する</button></div><div class="status" id="status">読み込み中…</div><p class="muted">ニックネームは重複不可で、登録後は変更できません。通常は匿名認証なので、ブラウザのデータを消したり端末を変えると記録を引き継げない場合があります。</p><div id="adminLink" style="display:none;margin-top:12px"><a class="btn" href="admin.html">🔐 管理者ページを開く</a></div></section>
 <section class="panel"><h2>📚 勉強時間のまとめ</h2><div class="grid"><div class="stat">今日<strong id="todayTotal">0分</strong></div><div class="stat">今週<strong id="weekTotal">0分</strong></div><div class="stat">今月<strong id="monthTotal">0分</strong></div></div></section>
 
-<section aria-label="みんなの勉強状況" class="panel" id="livePanel"><div class="liveHeader"><h2 style="margin:0">📖 いま勉強中のみんな</h2><span class="liveMark">● LIVE（自動更新）</span></div><p class="liveIntro">開始・一時停止は自動で反映するよ！画面を閉じた人などの状態は、定期的に確認します。反映までの時間は通信状況によって変わります。</p><button class="btn alt" id="liveRefresh" type="button" hidden>LIVEに再接続</button><p aria-live="polite" class="liveCount" id="liveCount">確認中…</p><div class="liveMembers" id="liveMembers"><div class="liveNone">勉強中の人を確認しているよ…</div></div></section><section class="panel recording-panel" id="studyRecordPanel" aria-labelledby="studyRecordTitle">
+<section aria-label="みんなの勉強状況" class="panel" id="livePanel"><div class="liveHeader"><h2 style="margin:0">📖 いま勉強中のみんな</h2><span class="liveMark">● LIVE（自動更新）</span></div><p class="liveIntro" id="liveIntro">開始・一時停止は自動で反映するよ！画面を閉じた人などの状態は、定期的に確認します。反映までの時間は通信状況によって変わります。</p><button class="btn alt" id="liveRefresh" type="button" hidden>LIVEに再接続</button><p aria-live="polite" class="liveCount" id="liveCount">確認中…</p><div class="liveMembers" id="liveMembers"><div class="liveNone">勉強中の人を確認しているよ…</div></div></section><section class="panel recording-panel" id="studyRecordPanel" aria-labelledby="studyRecordTitle">
 <h2 id="studyRecordTitle">📚 勉強時間を記録</h2>
 <div class="recordTabs" role="tablist" aria-label="勉強時間の記録方法">
 <button class="btn recordTab" id="recordTimerTab" type="button" role="tab" aria-selected="true" aria-controls="timerPanel" tabindex="0">タイマー<span class="recordTimerStatus" id="recordTimerStatus" hidden>計測中</span></button>
@@ -229,6 +237,7 @@ main.wrap #studyRecordPanel .recordTabs .recordTab[aria-selected="false"]{backgr
 <footer class="footer"><a class="returnCountdown" href="index.html"><span aria-hidden="true">←</span> カウントダウンに戻る</a></footer>
 </main>
 <script type="module">
+import { bindStudyStorage } from './app-core.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js';
 import { getFirestore, doc, getDoc, getDocs, onSnapshot, runTransaction, writeBatch, setDoc, deleteDoc, collection, query, where, orderBy, limit, Timestamp, serverTimestamp } from 'https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js';
@@ -237,7 +246,7 @@ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id),today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const fmt=n=>{n=Math.max(0,Math.floor(n||0));return n>=60?`${Math.floor(n/60)}時間${n%60?`${n%60}分`:''}`:`${n}分`};
 const safeParse=(s,f)=>{try{return JSON.parse(s)??f}catch{return f}};
-const localKey='snowstudy_log_private_v1',timerKey='snowstudy_log_timer_v1';
+let localKey='snowstudy_log_private_v1:pending',timerKey='snowstudy_log_timer_v1:pending';
 // Public open-chat categories are curated by administrators.
 const DEFAULT_GROUPS=[{id:'pink',label:'高校受験生勉強会！！！',emoji:'🩷'},{id:'blue',label:'高校受験生勉強会！！！【中３受験生向け】',emoji:'💙'}];
 let groupList=[],groupUnsub=null,rankSynced=new Set(),rankSyncChain=Promise.resolve();
@@ -461,6 +470,7 @@ let liveEntries=[],liveUnsubscribe=null,livePollHandle=null,liveUid=null,liveWri
 let liveLoaded=false,liveLoading=false,liveChecking=false,liveSignalsReady=false,lastLiveRead=0,lastLivePing=0,liveEpoch=0,liveError='';
 let liveBaseline=new Map(),liveChanges=new Map(),liveSignatures=new Map(),liveRevision=0;
 let liveSessionKey='',lastLiveSessionAt=0;
+let liveSignalError='';
 const liveCollection=collection(db,'liveStudy'),liveSessionCollection=collection(db,'liveSessions');
 function formatLiveTime(ms){
  const secs=Math.floor(Math.max(0,ms)/1000);
@@ -475,18 +485,22 @@ function mergeLiveEntries(){
  liveEntries=[...merged.values()].sort((a,b)=>b.data.lastSeen.toMillis()-a.data.lastSeen.toMillis()).slice(0,LIVE_MAX_RESULTS);
 }
 function renderLive(){
+ $('liveIntro').textContent=liveSignalError
+  ? `開始・停止の自動反映には接続できていません。${LIVE_POLL_MINUTES}分ごとの状態確認で表示します。${liveSignalError}`
+  : '開始・一時停止は自動で反映するよ！画面を閉じた人などの状態は、定期的に確認します。反映までの時間は通信状況によって変わります。';
  if(!liveLoaded||!hiddenBanReady){
   $('liveCount').textContent=liveError||(liveLoading?'勉強中のみんなを取得中…':'LIVEの準備中…');
   const host=$('liveMembers');host.replaceChildren();const note=document.createElement('div');note.className='liveNone';
   note.textContent=liveError?'接続を確認してから「LIVEに再接続」を押してね。':'準備ができると、勉強中のみんなが自動で表示されるよ。';host.append(note);
-  $('liveRefresh').hidden=!liveError;return;
+  $('liveRefresh').hidden=!(liveError||liveSignalError);return;
  }
  // Freshness is checked on each server query. Expiring these cached rows every
  // second would hide active people between six/ten-minute checks.
  const now=Date.now(),valid=liveEntries.filter(x=>!hiddenBanIds.has(x.id)&&typeof x.data?.nickname==='string');
  valid.sort((a,b)=>a.data.nickname.localeCompare(b.data.nickname,'ja'));
  $('liveCount').textContent=`現在 ${valid.length}人が勉強中！${liveEntries.length>=LIVE_MAX_RESULTS?'（最大50人表示）':''}｜${liveError?'状態確認が遅れています':`${LIVE_POLL_MINUTES}分ごとに状態確認`}`;
- $('liveRefresh').hidden=!liveError;
+ $('liveRefresh').hidden=!(liveError||liveSignalError);
+ $('liveRefresh').textContent=liveSignalError?'自動反映に再接続':'LIVEに再接続';
  const host=$('liveMembers');host.replaceChildren();
  if(!valid.length){const empty=document.createElement('div');empty.className='liveNone';empty.textContent='いま勉強中の人はいないみたい。最初の一歩を踏み出そう！';host.append(empty);return}
  for(const item of valid){
@@ -528,7 +542,11 @@ function publishLiveSession(renew=false){
   const batch=writeBatch(db);
   batch.set(doc(db,'liveStudy',uid),{...data,lastSeen:serverTimestamp()});
   batch.set(doc(db,'liveSessions',uid),{...data,active:true,changedAt:serverTimestamp()});
-  await batch.commit();
+  try{await batch.commit()}catch(e){
+   // Older rules may reject only the new notification collection. Preserve the
+   // existing heartbeat so periodic checks can still show this session.
+   await setDoc(doc(db,'liveStudy',uid),{...data,lastSeen:serverTimestamp()});throw e;
+  }
  },()=>{if(liveSessionKey===key){liveSessionKey='';lastLiveSessionAt=0;lastLivePing=0}});
 }
 function stopLive(){
@@ -541,7 +559,7 @@ function stopLive(){
   // A recent inactive marker also reaches viewers whose recent-event query
   // excluded this user's older start. Deleting the signal would miss that stop.
   batch.set(doc(db,'liveSessions',uid),{active:false,changedAt:serverTimestamp()});
-  await batch.commit();
+  try{await batch.commit()}catch(e){await deleteDoc(doc(db,'liveStudy',uid));throw e;}
  });
 }
 function canReceiveLive(){
@@ -554,11 +572,11 @@ function stopLiveListener(clear=false){
  liveLoading=false;liveChecking=false;liveSignalsReady=false;
  if(clear){
   liveEntries=[];liveBaseline.clear();liveChanges.clear();liveSignatures.clear();liveRevision=0;
-  liveLoaded=false;liveError='';$('liveRefresh').hidden=true;
+  liveLoaded=false;liveError='';liveSignalError='';$('liveRefresh').hidden=true;
  }
 }
 async function checkLiveState(epoch=liveEpoch,force=false){
- if(epoch!==liveEpoch||!canReceiveLive()||!liveUnsubscribe||!liveSignalsReady||liveChecking)return;
+ if(epoch!==liveEpoch||!canReceiveLive()||!liveSignalsReady||liveChecking)return;
  if(!force&&Date.now()-lastLiveRead<LIVE_POLL_MS)return;
  const uid=user.uid,revision=liveRevision,cutoff=Date.now()-LIVE_TTL_MS;
  liveChecking=true;lastLiveRead=Date.now();
@@ -570,17 +588,17 @@ async function checkLiveState(epoch=liveEpoch,force=false){
   liveBaseline=new Map(snap.docs.map(d=>({id:d.id,data:d.data()})).filter(x=>typeof x.data.lastSeen?.toMillis==='function'&&x.data.lastSeen.toMillis()>=cutoff&&x.data.lastSeen.toMillis()<=Date.now()+30000).map(x=>[x.id,x]));
   // Preserve any start/stop that arrived while this query was in flight.
   for(const [id,change] of liveChanges)if(change.revision<=revision)liveChanges.delete(id);
-  mergeLiveEntries();liveLoaded=true;liveLoading=false;liveError='';renderLive();
+  mergeLiveEntries();liveLoaded=true;liveLoading=false;liveError='';$('liveRefresh').disabled=false;renderLive();
  }catch(e){
   if(epoch!==liveEpoch||!canReceiveLive()||user.uid!==uid)return;
-  console.error('LIVEの状態確認',e);liveLoading=false;liveError='LIVEの状態を確認できませんでした。';
+  console.error('LIVEの状態確認',e);liveLoading=false;liveError=`LIVEの状態を確認できませんでした。${liveFailureReason(e)}`;
   $('liveRefresh').disabled=false;renderLive();
  }finally{if(epoch===liveEpoch)liveChecking=false;}
 }
 function attachLiveListener(){
- if(!canReceiveLive()||liveUnsubscribe)return;
+ if(!canReceiveLive()||liveUnsubscribe||livePollHandle!==null)return;
  const epoch=++liveEpoch,uid=user.uid,cutoff=Date.now()-LIVE_TTL_MS;
- liveLoaded=false;liveLoading=true;liveChecking=false;liveSignalsReady=false;liveEntries=[];liveError='';lastLiveRead=0;
+ liveLoaded=false;liveLoading=true;liveChecking=false;liveSignalsReady=false;liveEntries=[];liveError='';liveSignalError='';lastLiveRead=0;
  liveBaseline.clear();liveChanges.clear();liveSignatures.clear();liveRevision=0;
  $('liveRefresh').hidden=true;$('liveRefresh').disabled=true;renderLive();
  let ready=false;
@@ -605,19 +623,32 @@ function attachLiveListener(){
    }
   },e=>{
    if(epoch!==liveEpoch||!canReceiveLive()||user.uid!==uid)return;
-   console.error('LIVEの開始・停止の受信',e);stopLiveListener(true);
-   liveError='LIVEに接続できませんでした。';$('liveRefresh').disabled=false;renderLive();
+   console.error('LIVEの開始・停止の受信',e);
+   if(liveUnsubscribe){liveUnsubscribe();liveUnsubscribe=null;}
+   liveSignalError=liveFailureReason(e);liveSignalsReady=true;
+   // The notification channel must not disable the separate periodic reader.
+   if(livePollHandle===null)livePollHandle=setInterval(()=>void checkLiveState(epoch),LIVE_POLL_MS);
+   $('liveRefresh').disabled=false;void checkLiveState(epoch,true);renderLive();
   });
+}
+function liveFailureReason(error){
+ const code=String(error?.code||'unknown').replace(/^firestore\//,'');
+ if(code==='permission-denied')return '権限不足です（permission-denied）。';
+ if(code==='unauthenticated')return '認証を確認できません（unauthenticated）。';
+ if(code==='failed-precondition')return 'データベースの設定確認が必要です（failed-precondition）。';
+ if(code==='resource-exhausted')return 'データベースの利用上限に達しています（resource-exhausted）。';
+ return '接続状況を確認して、しばらくしてから再接続してね。';
 }
 function refreshLive(){
  if(!canReceiveLive()||liveChecking)return;
  if(Date.now()-lastLiveRead<LIVE_REFRESH_COOLDOWN_MS){$('liveCount').textContent='少し待ってから、もう一度再接続してね。';return;}
- if(liveUnsubscribe)void checkLiveState(liveEpoch,true);else attachLiveListener();
+ if(liveSignalError||!liveUnsubscribe){stopLiveListener(false);attachLiveListener();}
+ else void checkLiveState(liveEpoch,true);
 }
 function resumeLive(){
  if(!canReceiveLive())return;
  attachLiveListener();
- if(liveUnsubscribe&&Date.now()-lastLiveRead>=LIVE_POLL_MS)void checkLiveState();
+ if((liveUnsubscribe||livePollHandle!==null)&&Date.now()-lastLiveRead>=LIVE_POLL_MS)void checkLiveState();
  if(timer.startedAt)void publishLiveSession(Date.now()-lastLiveSessionAt>=LIVE_TTL_MS);
 }
 $('liveRefresh').onclick=refreshLive;
@@ -728,6 +759,14 @@ function stopSessionForBan(){
 }
 function startStudySession(u){
  if(maintenanceActive||sessionStarted)return;
+ const storageKeys=bindStudyStorage(u.uid);
+ localKey=storageKeys.localKey;timerKey=storageKeys.timerKey;
+ remote={days:{},nickname:''};
+ $('nickname').value='';$('adminLink').style.display='none';
+ local=safeParse(localStorage.getItem(localKey),{goal:'',days:{}});
+ timer=safeParse(localStorage.getItem(timerKey),{elapsed:0,startedAt:null});
+ if(!Number.isFinite(timer.elapsed)||timer.elapsed<0||timer.elapsed>86400000||timer.startedAt!==null&&(!Number.isFinite(timer.startedAt)||timer.startedAt<1))timer={elapsed:0,startedAt:null};
+ drawTimer();renderLocal();renderStats();
  sessionStarted=true;
  document.body.classList.remove('studyBanned','studyVerifying');
  user=u;userRef=doc(db,'users',u.uid);if(liveUid!==u.uid){liveUid=u.uid;attachLiveListener();startGroups();attachPublicProfiles();attachHiddenBans();attachPublicRanking()}
@@ -784,4 +823,4 @@ onAuthStateChanged(auth,u=>{
  latestAuthUser=u;authReady=true;
  if(maintenanceReady&&!maintenanceActive)void beginAuthSession(u);
 });
-</script></body></html>
+</script><script type="module" src="./app-shell.js"></script></body></html>

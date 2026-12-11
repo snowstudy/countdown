@@ -10,7 +10,7 @@
   gtag('config', 'G-XWXMRWDEFL');
 </script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>高校受験カウントダウン 2027</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Yomogi&display=swap');
@@ -118,6 +118,14 @@ footer{
 }
 
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#fff7fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="勉強会">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="stylesheet" href="./app-shell.css">
 </head>
 <body>
 <div class="wrap">
@@ -284,5 +292,5 @@ select.addEventListener("change",update);
 updateDailyMessage(new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Tokyo"}));
 update();
 </script>
-</body>
+<script type="module" src="./app-shell.js"></script></body>
 </html>
