@@ -7,25 +7,6 @@ const install=document.createElement('button');install.type='button';install.cla
 const account=document.createElement('a');account.className='quick-link';account.href=new URL('account.html',root).href;account.textContent='引き継ぎ・設定';
 // Use the home page's existing button grid so appearance and interactions match.
 if(page==='index.html')document.querySelector('.quick-links')?.append(install,account);
-if(window.snowstudyUI){
- const ui=window.snowstudyUI,toolbar=document.createElement('div');toolbar.className='ui-toolbar';
- const toggle=document.createElement('button');toggle.type='button';toggle.className='ui-switch';toggle.textContent='UI切り替え';toggle.setAttribute('aria-haspopup','dialog');toggle.setAttribute('aria-controls','ui-mode-dialog');toolbar.append(toggle);document.body.prepend(toolbar);
- const picker=document.createElement('dialog');picker.id='ui-mode-dialog';picker.className='app-dialog ui-mode-dialog';picker.setAttribute('aria-labelledby','ui-mode-title');
- const heading=document.createElement('h2');heading.id='ui-mode-title';heading.textContent='UI切り替え';
- const note=document.createElement('p');note.textContent='好きな見た目を選んでね。選んだUIは次に開いたときも使えます。';
- const choices=document.createElement('div');choices.className='ui-mode-choices';choices.setAttribute('role','group');choices.setAttribute('aria-label','表示するUI');
- const status=document.createElement('p');status.className='ui-mode-status';status.setAttribute('role','status');
- const buttons=[];
- for(const [mode,label] of [['browser','ブラウザ用'],['app','アプリ用']]){
-  const button=document.createElement('button');button.type='button';button.textContent=label;
-  button.onclick=()=>{if(ui.setMode(mode))picker.close();else status.textContent='表示を切り替えましたが、選択を保存できませんでした。この画面を開き直すと元に戻る場合があります。'};
-  choices.append(button);buttons.push([mode,label,button]);
- }
- function syncUI(){for(const [mode,label,button] of buttons){const active=ui.getMode()===mode;button.setAttribute('aria-pressed',String(active));if(active)toggle.setAttribute('aria-label','UI切り替え。現在は'+label)}}
- const close=document.createElement('button');close.type='button';close.textContent='閉じる';close.onclick=()=>picker.close();
- picker.append(heading,note,choices,status,close);document.body.append(picker);syncUI();window.addEventListener('snowstudy:ui-change',syncUI);
- toggle.onclick=()=>{status.textContent='';syncUI();if(!picker.open)picker.showModal()};
-}
 function syncDisplayMode(){
  installed=displayMode.matches||navigator.standalone===true;
  document.documentElement.classList.toggle('pwa-standalone',installed);
