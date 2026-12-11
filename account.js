@@ -5,6 +5,9 @@ import {firebaseConfig,bindStudyStorage,generateCredentials,internalEmail,displa
 
 const app=getApps().length?getApp():initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
+const inLINE=/Line\//i.test(navigator.userAgent);
+$('save-credentials').hidden=inLINE;
+if(inLINE)$('credential-save-note').textContent='LINE内ではファイルに保存できません。「ID・パスワードをコピー」を押し、端末のメモに貼り付けてね。コピーできない場合は、IDとパスワードの欄をそれぞれ長押ししてコピーできます。両方を保管できるまで、この画面を閉じたり再読み込みしたりしないでね。';
 let user=null,profile=null,epoch=0,ready=false,working=false,newCredentials=null,maintenance=false;
 function message(id,text,error=false){const el=$(id);el.textContent=text;el.classList.toggle('error',error)}
 function ownId(){return displayId(user?.email)}
@@ -79,8 +82,18 @@ $('create-credentials').onclick=()=>action('create-message',async()=>{
 });
 function credentialsText(){if(!newCredentials)throw Error('発行した画面から保存してね。');return `高校受験生勉強会 引き継ぎ情報\n\n引き継ぎID：${newCredentials.id}\nパスワード：${newCredentials.password}\n\nアプリの「引き継ぎ・設定」で入力します。\n他の人には送らず、大切に保管してください。\n`}
 function download(name,text,type){const url=URL.createObjectURL(new Blob([text],{type})),link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-$('copy-credentials').onclick=async()=>{try{await navigator.clipboard.writeText(credentialsText());message('create-message','コピーしました。安全な場所に保存してね。')}catch{message('create-message','コピーできませんでした。「ファイルに保存」か、表示中の情報を控えてね。',true)}};
-$('save-credentials').onclick=()=>{try{download('study-login.txt',credentialsText(),'text/plain;charset=utf-8');message('create-message','保存用ファイルを作りました。保存できたことを確認してね。')}catch{message('create-message','ファイルを保存できませんでした。表示中の情報を控えてね。',true)}};
+$('copy-credentials').onclick=async()=>{
+ try{await navigator.clipboard.writeText(credentialsText());message('create-message','コピーしました。端末のメモに貼り付けて、IDとパスワードの両方を保管してね。')}
+ catch{
+  message('create-message',inLINE?'自動コピーが使えませんでした。IDとパスワードの欄をそれぞれ長押しし、「コピー」でメモに残してね。保存できるまでは、この画面を閉じたり再読み込みしたりしないでね。':'コピーできませんでした。「ファイルに保存」か、表示中のIDとパスワードをそれぞれ長押ししてコピーしてね。',true);
+  if(inLINE&&newCredentials){$('generated-id').focus();$('generated-id').select()}
+ }
+};
+$('save-credentials').onclick=()=>{
+ if(inLINE){message('create-message','LINE内ではファイルに保存できません。「ID・パスワードをコピー」で端末のメモに貼り付けてね。');return}
+ try{download('study-login.txt',credentialsText(),'text/plain;charset=utf-8');message('create-message','保存操作を開始しました。ダウンロード先にファイルがあることを確認してね。')}
+ catch{message('create-message','ファイルを保存できませんでした。コピーして端末のメモに貼り付けてね。',true)}
+};
 $('credentials-saved').onchange=updateControls;
 $('login-form').onsubmit=e=>{e.preventDefault();void action('login-message',async()=>{
  if(protectedAnonymous())throw Error('先に現在の記録の引き継ぎ設定をしてね。');
