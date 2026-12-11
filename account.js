@@ -141,7 +141,7 @@ $('test-notification').onclick=async()=>{
   const permission=await Notification.requestPermission();
   if(permission!=='granted')throw Error('通知は許可されていません。必要なときに端末やブラウザの設定から変更できます。');
   const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,reject)=>setTimeout(()=>reject(Error('アプリの準備ができてから、もう一度試してね。')),8000))]);
-  await reg.showNotification('高校受験生勉強会',{body:'通知の表示テストです。今日も一歩ずつ！',icon:'icons/icon-192.png',badge:'icons/icon-192.png',tag:'snow-study-notification-test',data:{url:new URL('index.html',location.href).href}});
+  await reg.showNotification('高校受験生勉強会',{body:'通知の表示テストです。今日も一歩ずつ！',icon:'icon-192.png',badge:'icon-192.png',tag:'snow-study-notification-test',data:{url:new URL('index.html',location.href).href}});
   message(id,'テスト通知を表示しました。端末の集中モードなどで表示されない場合もあります。');
  }catch(e){message(id,e.message,true)}
 };
